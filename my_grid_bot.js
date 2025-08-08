@@ -148,7 +148,7 @@ const gridBot = {
                 const oldest_position = this.positions[0];
                 const profit = (current_price - oldest_position[0]) / oldest_position[0] * 100;
                 // 30. Jesli najstarsza pozycja ma zysk >= 5%, zamykam ja
-                if(profit >= 5){
+                if(profit >= 1.1){
                     console.log(`Oldest position closed with profit. Entry: ${oldest_position[0]}, Exit: ${current_price}`);
                     this.available_balance += oldest_position[1] * (1 + profit / 100);
                     this.positions.shift();
